@@ -1,0 +1,24 @@
+<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="5" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#101B2D"/>
+      <stop offset="1" stop-color="#162237"/>
+    </linearGradient>
+    <linearGradient id="brace" x1="9" y1="10" x2="16" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B893FF"/>
+      <stop offset="1" stop-color="#8D68EE"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="31" y1="10" x2="37" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8FE3D1"/>
+      <stop offset="1" stop-color="#5FC5AC"/>
+    </linearGradient>
+  </defs>
+
+  <path fill="url(#bg)" d="M9 4h17.8c1.7 0 3.3.7 4.5 1.9l4.8 4.9c1.2 1.2 1.9 2.8 1.9 4.5V31c0 2.8-2.2 5-5 5H9c-2.8 0-5-2.2-5-5V9c0-2.8 2.2-5 5-5Z"/>
+  <path fill="url(#fold)" d="M31 14.2 36.1 9l.1.1c1.2 1.2 1.8 2.8 1.8 4.5V31c0 2.8-2.2 5-5 5h-2V14.2Z"/>
+
+  <path fill="url(#brace)" d="M14.6 10h2.2v3h-1.7c-1.5 0-2.4.9-2.4 2.5v3.4c0 2.1-.9 3.7-2.6 4.6 1.7.9 2.6 2.5 2.6 4.6v3.4c0 1.6.9 2.5 2.4 2.5h1.7v3h-2.2c-3 0-5-2-5-5v-3.5c0-1.8-.9-2.9-2.5-2.9h-.8v-4.2h.8c1.6 0 2.5-1.1 2.5-2.9V15c0-3 2-5 5-5Z"/>
+
+  <text x="18" y="25.7" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="8.9" font-weight="800" letter-spacing="0">llm</text>
+  <rect x="29.1" y="16.1" width="1.6" height="9.8" rx=".4" fill="url(#brace)"/>
+</svg>

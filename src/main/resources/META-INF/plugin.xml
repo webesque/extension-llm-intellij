@@ -1,19 +1,51 @@
-<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
-<idea-plugin>
-    <id>com.github.mhitza.extensionllmintellij</id>
-    <name>extension-llm-intellij</name>
-    <vendor>mhitza</vendor>
+<idea-plugin require-restart="false">
+    <id>com.github.webesque.extensionllmintellij</id>
+    <name>Alternatively prompt</name>
+    <vendor>webesque OÜ</vendor>
     <description><![CDATA[
-        <p><b>extension-llm-intellij</b> is a repository that provides a pure template to make it easier to create a new plugin project.</p>
-        <p>The main goal of this template is to speed up the setup phase of plugin development for both new and experienced developers by preconfiguring the project scaffold and CI, linking to the proper documentation pages, and keeping everything organized.</p>
+        <p>Invoke an OpenAI-compatible model from the editor to generate code after the cursor line or replace the active selection.</p>
+        <p>The plugin provides editor actions for inline generation, selected-range replacement, and asking questions about selected code or the entire current file.</p>
+        <p>Generation and question requests send your prompt or question, project-relative file path, and selected insertion, replacement, or question target to the configured provider. Context depends on the action: no-selection generation sends editor content through the cursor line; selected replacement and question requests may send the current open file content; selected replacement and selected questions also include the selected range text. API keys are stored through the IDE PasswordSafe.</p>
+        <p>Optional project lookup is disabled by default. When enabled, the model may request project-relative file contents from the same project, which can leak code beyond the current open file to the configured provider.</p>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
-
-    <resource-bundle>messages.MyBundle</resource-bundle>
+    <depends>com.intellij.modules.lang</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.mhitza.extensionllmintellij.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.mhitza.extensionllmintellij.startup.MyProjectActivity" />
+        <projectConfigurable
+                id="alternatively.prompt"
+                groupId="tools"
+                instance="com.github.webesque.extensionllmintellij.settings.LlmSettingsConfigurable"
+                displayName="Alternatively prompt"/>
+        <notificationGroup id="Alternatively prompt" displayType="BALLOON"/>
+        <actionPromoter implementation="com.github.webesque.extensionllmintellij.actions.AlternativelyPromptActionPromoter"/>
+        <postStartupActivity implementation="com.github.webesque.extensionllmintellij.settings.AlternativelyPromptConfigurationStartupActivity"/>
     </extensions>
+
+    <actions>
+        <action
+                id="AlternativelyPrompt.GenerateFromPrompt"
+                class="com.github.webesque.extensionllmintellij.actions.GenerateCodeFromPromptAction"
+                text="Generate code"
+                description="Generate code with an inline prompt, or replace the selected range with generated code">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="alt G"/>
+        </action>
+        <action
+                id="AlternativelyPrompt.AskAboutSelection"
+                class="com.github.webesque.extensionllmintellij.actions.AskAboutSelectionAction"
+                text="Alternatively prompt: Ask About Code"
+                description="Ask a question about the selected text/code or the entire current file without changing the editor">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="alt Q"/>
+        </action>
+        <action
+                id="AlternativelyPrompt.ShowQuestionHistory"
+                class="com.github.webesque.extensionllmintellij.actions.ShowQuestionHistoryAction"
+                text="Alternatively prompt, history"
+                description="Review Alternatively prompt questions, reasoning, and answers from the current IDE session">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
 </idea-plugin>
